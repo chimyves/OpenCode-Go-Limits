@@ -7,7 +7,7 @@ Environment variables (prefix OCGL_):
   OCGL_TABLE_ID        Feishu Base table id
   OCGL_LARK_CLI        Path to lark CLI used for Base sync (workbuddy lark-cli, or any
                        compatible CLI). Empty/missing -> Base sync disabled (diff+notify only)
-  OCGL_LANG            Notification language: zh (default) | en
+  OCGL_LANG            Notification language: en (default) | zh
   OCGL_DATA_DIR        Directory for snapshot/state/record_map (default: ./data)
   OCGL_PAGE_URL        Console page to scrape (default: https://opencode.ai/console/go)
   OCGL_API_URL         Models API (default: https://opencode.ai/inference/go/v1/models)
@@ -22,7 +22,7 @@ DEFAULTS = {
     "base_token": "",
     "table_id": "",
     "lark_cli": "",
-    "lang": "zh",
+    "lang": "en",
     "data_dir": os.path.join(ROOT, "data"),
     "page_url": "https://opencode.ai/console/go",
     "api_url": "https://opencode.ai/inference/go/v1/models",

@@ -1,3 +1,10 @@
+# OPTIONAL: self-hosted 2-hourly monitoring via GitHub Actions (opt-in template).
+#
+# This project does NOT run Actions by itself. To enable scheduled monitoring on
+# YOUR fork/repo: copy this file to .github/workflows/monitor.yml, then optionally
+# add repo Secrets OCGL_WEBHOOK_URL (alerts) and vars OCGL_LANG / OCGL_PAGE_URL /
+# OCGL_API_URL. Deletes cleanly: just remove the copied file.
+
 name: limits-monitor
 
 on:
@@ -30,9 +37,11 @@ jobs:
 
       - name: Diff & notify
         env:
-          # optional: set OCGL_WEBHOOK_URL in repo secrets to get Feishu cards.
+          # optional: OCGL_WEBHOOK_URL secret enables webhook alerts
+          # (feishu/slack/discord/generic via OCGL_NOTIFY_BACKEND var, default generic).
           # Base sync (OCGL_LARK_CLI) is not available on CI -> diff+notify only.
           OCGL_WEBHOOK_URL: ${{ secrets.OCGL_WEBHOOK_URL }}
+          OCGL_NOTIFY_BACKEND: ${{ vars.OCGL_NOTIFY_BACKEND || 'generic' }}
           OCGL_LANG: ${{ vars.OCGL_LANG || 'en' }}
         run: python monitor.py
 

@@ -73,11 +73,11 @@ FIELD_LABELS = {
 
 
 def s(lang, key):
-    return STRINGS.get(lang, STRINGS["zh"])[key]
+    return STRINGS.get(lang, STRINGS["en"])[key]
 
 
 def label(lang, key):
-    return FIELD_LABELS.get(lang, FIELD_LABELS["zh"]).get(key, key)
+    return FIELD_LABELS.get(lang, FIELD_LABELS["en"]).get(key, key)
 
 
 # ---------------------------- message builders ----------------------------
