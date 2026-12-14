@@ -1,0 +1,49 @@
+name: limits-monitor
+
+on:
+  schedule:
+    - cron: "0 */2 * * *"   # every 2 hours (UTC)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: limits-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Fetch limits
+        env:
+          OCGL_PAGE_URL: ${{ vars.OCGL_PAGE_URL }}
+          OCGL_API_URL: ${{ vars.OCGL_API_URL }}
+        run: python fetch_limits.py
+
+      - name: Diff & notify
+        env:
+          # optional: set OCGL_WEBHOOK_URL in repo secrets to get Feishu cards.
+          # Base sync (OCGL_LARK_CLI) is not available on CI -> diff+notify only.
+          OCGL_WEBHOOK_URL: ${{ secrets.OCGL_WEBHOOK_URL }}
+          OCGL_LANG: ${{ vars.OCGL_LANG || 'en' }}
+        run: python monitor.py
+
+      - name: Commit updated snapshot/state
+        run: |
+          git config user.name "limits-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/ || true
+          if git diff --staged --quiet; then
+            echo "no data change"
+          else
+            git commit -m "chore(data): limits snapshot $(date -u +%FT%TZ)"
+            git push
+          fi

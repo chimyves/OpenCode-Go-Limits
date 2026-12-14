@@ -1,0 +1,13 @@
+# local secrets / runtime config
+config.json
+_payload.json
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# debug dumps
+console_go.html
+models_raw.json

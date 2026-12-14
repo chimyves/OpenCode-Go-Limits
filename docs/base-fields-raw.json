@@ -1,0 +1,20 @@
+[
+  {"type":"text","name":"模型","description":"模型 ID，唯一键"},
+  {"type":"text","name":"名称"},
+  {"type":"text","name":"类型"},
+  {"type":"text","name":"系列"},
+  {"type":"number","name":"Go月额度(USD)","style":{"type":"plain","precision":2}},
+  {"type":"number","name":"GoPlus月额度(USD)","style":{"type":"plain","precision":2}},
+  {"type":"number","name":"GoTeams月额度(USD)","style":{"type":"plain","precision":2}},
+  {"type":"number","name":"Go估算请求/5h","style":{"type":"plain","precision":0,"thousands_separator":true}},
+  {"type":"number","name":"GoPlus估算请求/5h","style":{"type":"plain","precision":0,"thousands_separator":true}},
+  {"type":"number","name":"输入价$/1M","style":{"type":"plain","precision":4}},
+  {"type":"number","name":"输出价$/1M","style":{"type":"plain","precision":4}},
+  {"type":"number","name":"上下文","style":{"type":"plain","precision":0,"thousands_separator":true}},
+  {"type":"checkbox","name":"训练数据"},
+  {"type":"checkbox","name":"ZDR"},
+  {"type":"checkbox","name":"受限地区"},
+  {"type":"checkbox","name":"精选"},
+  {"type":"text","name":"状态"},
+  {"type":"text","name":"抓取时间"}
+]

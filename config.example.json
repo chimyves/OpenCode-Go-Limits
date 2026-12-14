@@ -1,0 +1,24 @@
+{
+  "notify_backend": "generic",
+  "webhook_url": "https://example.com/your/webhook",
+  "base_token": "",
+  "table_id": "",
+  "lark_cli": "",
+  "lang": "zh",
+  "data_dir": "data",
+  "page_url": "https://opencode.ai/console/go",
+  "api_url": "https://opencode.ai/inference/go/v1/models",
+  "timeout": 30,
+  "telegram_bot_token": "",
+  "telegram_chat_id": "",
+
+  "_backends": "notify_backend: feishu | slack | discord | telegram | generic | none",
+  "_notes": [
+    "feishu   -> webhook_url = Feishu custom-bot webhook; base_token/table_id/lark_cli enable Base sync",
+    "slack    -> webhook_url = Slack Incoming Webhook",
+    "discord  -> webhook_url = Discord webhook",
+    "telegram -> telegram_bot_token + telegram_chat_id (webhook_url unused)",
+    "generic  -> POST {title, color, body_md} JSON to webhook_url",
+    "none     -> no delivery; the latest change report is still written to data/report.md"
+  ]
+}
